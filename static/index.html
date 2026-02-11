@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acho 私密知识助理</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">PRIVATE KNOWLEDGE HUB</p>
+          <h1>Acho 私密知识助理</h1>
+          <p class="subtitle">导入你的文档和链接，基于你的知识进行问答。</p>
+        </div>
+        <div class="hero-badges">
+          <div id="health-badge" class="health">连接中...</div>
+          <div id="retrieval-badge" class="health muted">检索: -</div>
+        </div>
+      </header>
+
+      <section class="grid">
+        <aside class="card panel-left">
+          <h2>导入知识</h2>
+
+          <form id="upload-form" class="stack" enctype="multipart/form-data">
+            <label for="file-input">上传文件（txt / md / pdf）</label>
+            <input id="file-input" type="file" multiple accept=".txt,.md,.markdown,.pdf,.log,.csv,.json" />
+            <button type="submit">导入文件</button>
+          </form>
+
+          <form id="url-form" class="stack">
+            <label for="url-input">导入网页链接</label>
+            <input id="url-input" type="url" placeholder="https://example.com/article" required />
+            <input id="url-title-input" type="text" placeholder="可选：自定义标题" />
+            <button type="submit">导入链接</button>
+          </form>
+
+          <div id="import-status" class="status">等待导入...</div>
+
+          <div class="docs-head">
+            <h3>知识库</h3>
+            <button id="refresh-docs" class="ghost" type="button">刷新</button>
+          </div>
+          <ul id="doc-list" class="doc-list"></ul>
+
+          <div class="docs-head history-head">
+            <h3>聊天记录</h3>
+            <button id="refresh-history" class="ghost" type="button">刷新</button>
+          </div>
+          <ul id="history-list" class="history-list"></ul>
+          <button id="ingest-session" class="ghost ingest-btn" type="button">将当前会话入库</button>
+        </aside>
+
+        <section class="card panel-right">
+          <h2>聊天问答</h2>
+          <div id="chat-box" class="chat-box"></div>
+
+          <form id="chat-form" class="chat-form">
+            <textarea
+              id="question-input"
+              rows="3"
+              placeholder="输入问题，回车发送，Shift+回车换行"
+              required
+            ></textarea>
+
+            <div class="chat-actions">
+              <div class="tool-group">
+                <label for="model-select">模型</label>
+                <select id="model-select"></select>
+              </div>
+
+              <div class="tool-group">
+                <label for="retrieval-mode-select">链路</label>
+                <select id="retrieval-mode-select">
+                  <option value="hybrid" selected>Hybrid</option>
+                  <option value="offline">Offline</option>
+                  <option value="online">Online</option>
+                </select>
+              </div>
+
+              <div class="tool-group">
+                <label for="topk-select">片段数</label>
+                <select id="topk-select">
+                  <option value="3">3</option>
+                  <option value="5" selected>5</option>
+                  <option value="8">8</option>
+                  <option value="10">10</option>
+                </select>
+              </div>
+
+              <button id="send-btn" type="submit">发送</button>
+            </div>
+          </form>
+
+          <div class="sources-wrap">
+            <h3>引用片段</h3>
+            <ul id="sources-list" class="sources"></ul>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="msg-template">
+      <article class="msg">
+        <div class="role"></div>
+        <div class="text"></div>
+      </article>
+    </template>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
